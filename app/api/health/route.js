@@ -10,11 +10,19 @@ export async function GET() {
   const databaseConfigured = Boolean(
     process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0
   );
+  const rollNo = process.env.HACKATHON_ROLL_NO?.trim() || "2500320101200";
+  const commit =
+    process.env.VERCEL_GIT_COMMIT_SHA?.trim() ||
+    process.env.GIT_COMMIT_SHA?.trim() ||
+    "not-available";
 
   return NextResponse.json(
     {
       status: "ok",
       service: "cloudwise",
+      problem: "CloudWise",
+      roll_no: rollNo,
+      commit,
       version: APP_INFO.version,
       timestamp: new Date().toISOString(),
       environment:
