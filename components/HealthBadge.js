@@ -94,6 +94,24 @@ export default function HealthBadge() {
               • Checked at {new Date(state.data.timestamp).toLocaleTimeString()}
             </span>
           )}
+          {state.data?.database && (
+            <span
+              className={`ml-2 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                state.data.database.connected
+                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                  : state.data.database.configured
+                    ? "bg-rose-50 text-rose-700 ring-1 ring-rose-200"
+                    : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+              }`}
+            >
+              DB:{" "}
+              {state.data.database.connected
+                ? "Connected"
+                : state.data.database.configured
+                  ? "Unavailable"
+                  : "Not configured"}
+            </span>
+          )}
         </div>
       </div>
 

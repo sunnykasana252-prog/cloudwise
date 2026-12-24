@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HealthBadge from "@/components/HealthBadge";
 import {
   ABES_RATE_CARD,
@@ -6,12 +7,12 @@ import {
 } from "@/lib/config";
 
 const PHASES = [
-  { phase: "Phase 1", title: "Foundation & Health Check", status: "Active" },
-  { phase: "Phase 2", title: "Workload Form & Recommendation Engine", status: "Planned" },
-  { phase: "Phase 3", title: "Monthly Cost Comparison", status: "Planned" },
-  { phase: "Phase 4", title: "24-Hour Elasticity Simulator", status: "Planned" },
-  { phase: "Phase 5", title: "Neon PostgreSQL & Saved Scenarios", status: "Planned" },
-  { phase: "Phase 6", title: "Side-by-Side Scenario Comparison", status: "Planned" },
+  { phase: "Phase 1", title: "Foundation & Health Check", status: "Done" },
+  { phase: "Phase 2", title: "Workload Form & Recommendation Engine", status: "Done" },
+  { phase: "Phase 3", title: "Monthly Cost Comparison", status: "Done" },
+  { phase: "Phase 4", title: "24-Hour Elasticity Simulator", status: "Done" },
+  { phase: "Phase 5", title: "Neon PostgreSQL & Saved Scenarios", status: "Done" },
+  { phase: "Phase 6", title: "Side-by-Side Scenario Comparison", status: "Active" },
   { phase: "Phase 7", title: "Deployment & Final Verification", status: "Planned" },
 ];
 
@@ -25,7 +26,7 @@ export default function Home() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200">
-              Phase 1 Foundation Ready
+              Phase 6 • Side-by-Side Scenario Comparison
             </span>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Make smarter cloud architecture &amp; cost decisions.
@@ -36,6 +37,38 @@ export default function Home() {
               using the {APP_INFO.rateCardName}, and simulate 24-hour elastic
               scaling.
             </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/advisor"
+                className="inline-flex items-center justify-center rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-700"
+              >
+                Launch Workload Advisor
+              </Link>
+              <Link
+                href="/elasticity"
+                className="inline-flex items-center justify-center rounded-xl border border-indigo-300 bg-indigo-50 px-5 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-100"
+              >
+                24h Elasticity Simulator
+              </Link>
+              <Link
+                href="/scenarios"
+                className="inline-flex items-center justify-center rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
+              >
+                Saved Scenarios
+              </Link>
+              <Link
+                href="/compare"
+                className="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-5 py-2.5 text-sm font-semibold text-amber-900 transition hover:bg-amber-100"
+              >
+                Compare Scenarios
+              </Link>
+              <Link
+                href="/how-we-decide"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+              >
+                How We Decide
+              </Link>
+            </div>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm lg:w-72">
@@ -186,13 +219,16 @@ export default function Home() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PHASES.map((item) => {
             const isActive = item.status === "Active";
+            const isDone = item.status === "Done";
             return (
               <div
                 key={item.phase}
                 className={`rounded-xl border p-3.5 ${
                   isActive
                     ? "border-sky-200 bg-sky-50/70"
-                    : "border-slate-200 bg-slate-50/60"
+                    : isDone
+                      ? "border-emerald-200 bg-emerald-50/60"
+                      : "border-slate-200 bg-slate-50/60"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -203,7 +239,9 @@ export default function Home() {
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                       isActive
                         ? "bg-sky-600 text-white"
-                        : "bg-slate-200 text-slate-600"
+                        : isDone
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-200 text-slate-600"
                     }`}
                   >
                     {item.status}

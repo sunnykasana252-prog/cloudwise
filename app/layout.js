@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import NavLinks from "@/components/NavLinks";
 import { APP_INFO } from "@/lib/config";
 import "./globals.css";
 
@@ -26,32 +28,15 @@ export default function RootLayout({ children }) {
               </div>
             </Link>
 
-            <nav
-              aria-label="Primary navigation"
-              className="flex items-center gap-2 sm:gap-4"
+            <Suspense
+              fallback={
+                <div className="text-xs font-medium text-slate-500">
+                  Navigation
+                </div>
+              }
             >
-              <Link
-                href="/"
-                className="rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 sm:text-sm"
-              >
-                Overview
-              </Link>
-              <span
-                title="Coming in Phase 2"
-                className="hidden cursor-not-allowed rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 sm:inline-block"
-              >
-                Advisor
-              </span>
-              <span
-                title="Coming in Phase 2"
-                className="hidden cursor-not-allowed rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 sm:inline-block"
-              >
-                How We Decide
-              </span>
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-                Phase 1
-              </span>
-            </nav>
+              <NavLinks />
+            </Suspense>
           </div>
         </header>
 
