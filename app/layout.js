@@ -50,7 +50,7 @@ export default function RootLayout({ children }) {
               <span className="font-semibold text-slate-700">
                 {APP_INFO.name}
               </span>{" "}
-              • Cloud Hackathon 2026 (Problem 2)
+              – Cloud Computing CIA Project (Problem 2)
             </p>
             <p>{APP_INFO.disclaimer}</p>
           </div>

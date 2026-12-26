@@ -12,8 +12,8 @@ const PHASES = [
   { phase: "Phase 3", title: "Monthly Cost Comparison", status: "Done" },
   { phase: "Phase 4", title: "24-Hour Elasticity Simulator", status: "Done" },
   { phase: "Phase 5", title: "Neon PostgreSQL & Saved Scenarios", status: "Done" },
-  { phase: "Phase 6", title: "Side-by-Side Scenario Comparison", status: "Active" },
-  { phase: "Phase 7", title: "Deployment & Final Verification", status: "Planned" },
+  { phase: "Phase 6", title: "Side-by-Side Scenario Comparison", status: "Done" },
+  { phase: "Phase 7", title: "Deployment & Final Verification", status: "Done" },
 ];
 
 export default function Home() {
@@ -25,8 +25,8 @@ export default function Home() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200">
-              Phase 6 • Side-by-Side Scenario Comparison
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+              All 7 Phases Completed
             </span>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Make smarter cloud architecture &amp; cost decisions.

@@ -41,7 +41,7 @@ export default function NavLinks() {
         );
       })}
       <span className="ml-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-        Phase 6
+        All 7 Phases Completed
       </span>
     </nav>
   );
